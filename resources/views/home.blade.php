@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Home - QuickBite')
+@section('title', 'Home - BiteBoost')
 
 @section('content')
     {{-- Hero Section --}}
@@ -40,10 +40,20 @@
             <h2 class="text-3xl font-bold text-center mb-12">Featured Dishes</h2>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
                 @foreach($featuredItems as $item)
-                    <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
-                        <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-6xl">
-                            {{ $item->category->icon ?? '🍽️' }}
-                        </div>
+                        <div class="bg-white rounded-xl shadow-md overflow-hidden hover-scale">
+                            <a href="{{ route('menuitems.show', $item) }}">
+                                <div class="h-48 bg-gradient-to-r from-purple-400 to-pink-400 flex items-center justify-center text-6xl">
+                                    <!-- {{ $item->category->icon ?? '🍽️' }} -->
+                                    @if($item->image)
+                                        <img src="{{ asset('storage/' . $item->image) }}" 
+                                             alt="{{ $item->name }}" 
+                                             class="w-full h-full object-cover">
+                                    @else
+                                        🍽️
+                                    @endif
+                                </div>
+                            </a>
+                    
                         <div class="p-6">
                             <div class="text-sm text-gray-500 mb-2">{{ $item->restaurant->name }}</div>
                             <h3 class="text-xl font-bold mb-2">{{ $item->name }}</h3>

@@ -32,11 +32,13 @@ class RestaurantController extends Controller
 
     public function create()
     {
+        $this->authorize('create', Restaurant::class);
         return view('restaurants.create');
     }
 
     public function store(Request $request)
     {
+        $this->authorize('create', Restaurant::class);
         $validated = $request->validate([
             'name' => 'required|string|max:255',
             'description' => 'nullable|string|max:1000',

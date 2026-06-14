@@ -61,23 +61,7 @@
                     </div>
                 </div>
 
-                <div class="bg-white rounded-3xl shadow-lg p-8">
-                    <h2 class="text-2xl font-semibold mb-4">Action</h2>
-                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                        <div>
-                            <p class="text-sm text-gray-500">Add this item to your cart for quick checkout.</p>
-                        </div>
-                        <div>
-                            @if($menuItem->is_available)
-                                <button onclick="addToCart({{ $menuItem->id }})" class="bg-red-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-600 transition">
-                                    Add to Cart
-                                </button>
-                            @else
-                                <span class="inline-flex items-center px-6 py-3 rounded-full bg-gray-200 text-gray-700">Currently unavailable</span>
-                            @endif
-                        </div>
-                    </div>
-                </div>
+                
 
                 <div class="bg-white rounded-3xl shadow-lg p-8">
                     <h2 class="text-2xl font-semibold mb-4">Details</h2>
@@ -100,6 +84,26 @@
                         </div>
                     </div>
                 </div>
+
+
+                 <div class="bg-white rounded-3xl shadow-lg p-8">
+                    <h2 class="text-2xl font-semibold mb-4">Action</h2>
+                    <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                        <div>
+                            <p class="text-sm text-gray-500">Add this item to your cart for quick checkout.</p>
+                        </div>
+                        <div>
+                            @if($menuItem->is_available)
+                                <button onclick="addToCart({{ $menuItem->id }})" class="bg-red-500 text-white px-6 py-3 rounded-full font-semibold hover:bg-red-600 transition">
+                                    Add to Cart
+                                </button>
+                            @else
+                                <span class="inline-flex items-center px-6 py-3 rounded-full bg-gray-200 text-gray-700">Currently unavailable</span>
+                            @endif
+                        </div>
+                    </div>
+                </div>
+
             </div>
         </div>
     </div>

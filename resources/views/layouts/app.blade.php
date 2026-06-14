@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'QuickBite - Food Delivery')</title>
+    <title>@yield('title', 'BiteBoost - Food Delivery')</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <!-- Include this script tag or install `@tailwindplus/elements` via npm: -->
@@ -29,7 +29,7 @@
         <div class="container mx-auto px-4">
             <div class="flex justify-between items-center py-4">
                 <a href="{{ route('home') }}" class="text-2xl font-bold flex items-center">
-                    <span class="text-3xl mr-2">🍔</span> QuickBite
+                    <span class="text-3xl mr-2"><img src="{{ Vite::asset('resources/images/BITEBOOST.png') }}" alt="Application Logo" class="h-10 w-15"></span>
                 </a>
                 
                 <div class="hidden md:flex space-x-6">
@@ -56,8 +56,7 @@
                             <button class="inline-flex w-full justify-center gap-x-1.5 rounded-md text-sm font-semibold text-white inset-ring-1 inset-ring-white/5 hover:text-gray-200">
                                 <span>{{ Auth::user()->name }}</span><svg viewBox="0 0 20 20" fill="currentColor" data-slot="icon" aria-hidden="true" class="-mr-1 size-5 text-gray-400">
                                        <path d="M5.22 8.22a.75.75 0 0 1 1.06 0L10 11.94l3.72-3.72a.75.75 0 1 1 1.06 1.06l-4.25 4.25a.75.75 0 0 1-1.06 0L5.22 9.28a.75.75 0 0 1 0-1.06Z" clip-rule="evenodd" fill-rule="evenodd">
-                                       </svg>
-                                       
+                                       </svg>      
                             </button>
                             <el-menu anchor="bottom end" popover class="absolute right-20 mt-2 w-48 rounded-md bg-white outline-1 -outline-offset-1 outline-white/10 transition transition-discrete [--anchor-gap:--spacing(2)] data-closed:scale-95 data-closed:transform data-closed:opacity-0 data-enter:duration-100 data-enter:ease-out data-leave:duration-75 data-leave:ease-in">
                                <div class="py-1">

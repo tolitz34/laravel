@@ -1,10 +1,11 @@
 
 
-@extends('layouts.app')
+@extends('layouts.app2')
 
-@section('title', 'Login - QuickBite')
+@section('title', 'Login - BiteBoost')
 
 @section('content')
+
 
 <x-guest-layout>
     <!-- Session Status -->
@@ -22,14 +23,29 @@
 
         <!-- Password -->
         <div class="mt-4">
-            <x-input-label for="password" :value="__('Password')" />
+            <!--<x-input-label for="password" :value="__('Password')" />
 
             <x-text-input id="password" class="block mt-1 w-full"
                             type="password"
                             name="password"
                             required autocomplete="current-password" />
-
-            <x-input-error :messages="$errors->get('password')" class="mt-2" />
+             <span id="togglePassword" style="position: absolute;">
+            <i class="fa-solid fa-eye" id="eyeIcon"></i> </span>
+        
+            <x-input-error :messages="$errors->get('password')" class="mt-2" /> -->
+             <div class="form-group position-relative">
+                    <x-input-label for="password" :value="__('Password')" />
+                    <div class="input-wrapper" style="position: relative;">
+                        <x-text-input type="password" id="password" name="password" class="block mt-1 w-full" required />
+                        
+                        <!-- Toggle Icon Element -->
+                        <span id="togglePassword" style="position: absolute; right: 15px; top: 25%; cursor: pointer; z-index: 10;">
+                            <i class="fa-solid fa-eye" id="eyeIcon"></i>
+                        </span>
+                    </div>
+                        <x-input-error :messages="$errors->get('password')" class="mt-2" />
+   </div>
+    
         </div>
 
         <!-- Remember Me -->
@@ -53,4 +69,23 @@
         </div>
     </form>
 </x-guest-layout>
+
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const passwordInput = document.querySelector("#password");
+        const togglePassword = document.querySelector("#togglePassword");
+        const eyeIcon = document.querySelector("#eyeIcon");
+
+        togglePassword.addEventListener("click", function () {
+            // Toggle the type attribute between password and text
+            const type = passwordInput.getAttribute("type") === "password" ? "text" : "password";
+            passwordInput.setAttribute("type", type);
+
+            // Toggle the eye icon class names
+            eyeIcon.classList.toggle("fa-eye");
+            eyeIcon.classList.toggle("fa-eye-slash");
+        });
+    });
+</script>
 @endsection
